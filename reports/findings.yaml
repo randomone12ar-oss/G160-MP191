@@ -44,10 +44,10 @@ monitoring:
     temp_c: null
   most_drifted_feature: null
   mae_by_group:
-    Central: null
-    Suburb: null
-    Old City: null
-  worst_served_group: null
+    Central: 22.9833
+    Suburb: 3.6972
+    Old City: 4.1674
+  worst_served_group: Central
   mae_v1_on_check: null
   mae_v2_on_check: null
   decision: null
