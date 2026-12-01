@@ -119,8 +119,10 @@ G160_MP191/
 │       ├── __init__.py
 │       ├── data_cleaning.py             # SHA-256 verification and cleaning transformations
 │       ├── data_validation.py           # Seven data-quality issue detectors
+│       ├── drift.py                     # Standalone PSI drift helper function
 │       ├── evaluate.py                  # Regression metrics helper (MAE, RMSE, R²)
 │       ├── features.py                  # Leak-free ColumnTransformer feature pipeline
+│       ├── group_mae.py                 # Route-zone MAE calculation helper
 │       ├── monitoring.py                # PSI drift detection and route-zone MAE evaluation
 │       ├── predict.py                   # Reproducible holdout batch prediction pipeline
 │       ├── promote.py                   # Governed v2 registration, alias switch & promotion
@@ -130,6 +132,7 @@ G160_MP191/
 │   ├── __init__.py
 │   ├── test_api.py                      # 17 FastAPI TestClient, schema & safeguard tests
 │   ├── test_cleaning.py                 # 7 data-cleaning & hash-verification tests
+│   ├── test_drift.py                    # 2 PSI drift helper unit tests
 │   ├── test_monitoring.py               # 13 PSI & group-performance monitoring tests
 │   ├── test_pipeline.py                 # 8 feature pipeline, model & MLflow tests
 │   ├── test_predict.py                  # 12 holdout prediction integrity & schema tests
@@ -343,7 +346,7 @@ pip install -r requirements.txt
 These commands verify integrity, run automated tests, and inspect data quality without modifying artifacts or registries:
 
 ```powershell
-# Run the complete automated test suite (77 tests across 7 modules)
+# Run the complete automated test suite (79 tests across 8 modules)
 .venv\Scripts\python.exe -m pytest tests/ -v
 
 # Execute the 7 data-quality validation detectors (read-only)
@@ -406,7 +409,7 @@ kubectl apply -f k8s/service.yaml
 
 Verified during the Stage 4 Step 5 pre-submission audit (and re-verified during Stage 4 Step 6):
 
-- **Automated Test Suite:** 77 passing tests across 7 test modules (`test_api.py`: 17, `test_cleaning.py`: 7, `test_monitoring.py`: 13, `test_pipeline.py`: 8, `test_predict.py`: 12, `test_retraining.py`: 13, `test_validation.py`: 7), including FastAPI `TestClient` tests for `/health`, `/predict`, schema enforcement, client rules, and non-finite prediction guards.
+- **Automated Test Suite:** 79 passing tests across 8 test modules (`test_api.py`: 17, `test_cleaning.py`: 7, `test_drift.py`: 2, `test_monitoring.py`: 13, `test_pipeline.py`: 8, `test_predict.py`: 12, `test_retraining.py`: 13, `test_validation.py`: 7), including FastAPI `TestClient` tests for `/health`, `/predict`, schema enforcement, client rules, and non-finite prediction guards.
 - **DVC Status:** `dvc status` verified clean (`Data and pipelines are up to date.`) with `data/raw/train.csv.dvc` matching the original `train.csv` MD5 (`5d873889d97909a62cb7fb32192555a0`).
 - **Cryptographic Integrity:** Raw dataset SHA-256 hashes (`train.csv`, `later.csv`, `holdout_features.csv`) and both production (`models/model.joblib`) and rollback (`models/model_v1.joblib`) model artifact hashes verified intact.
 
