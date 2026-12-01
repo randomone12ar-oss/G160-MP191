@@ -26,6 +26,12 @@ from src.mp191.monitoring import (
     run_monitoring_pipeline,
 )
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
+RAW_DATASETS_AVAILABLE = (
+    (REPO_ROOT / "data" / "raw" / "train.csv").exists()
+    and (REPO_ROOT / "data" / "raw" / "later.csv").exists()
+)
+
 
 class DummyModel:
     """Mock model predicting constant or linear offset for deterministic testing."""
@@ -186,6 +192,10 @@ class TestEvaluateGroupPerformance:
 class TestMonitoringPipelineIntegration:
     """End-to-end integration tests using repository assets."""
 
+    @pytest.mark.skipif(
+        not RAW_DATASETS_AVAILABLE,
+        reason="Requires DVC-tracked raw datasets (data/raw/train.csv and data/raw/later.csv)",
+    )
     def test_run_monitoring_pipeline_real_data(self):
         with tempfile.TemporaryDirectory() as tmp_dir:
             tmp_report = Path(tmp_dir) / "test_report.json"

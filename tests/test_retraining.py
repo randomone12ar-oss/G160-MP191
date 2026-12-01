@@ -34,16 +34,28 @@ from src.mp191.retrain import (
     prepare_retraining_data,
 )
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
+RAW_DATASETS_AVAILABLE = (
+    (REPO_ROOT / "data" / "raw" / "train.csv").exists()
+    and (REPO_ROOT / "data" / "raw" / "later.csv").exists()
+)
+SKIP_WITHOUT_RAW_DATA = pytest.mark.skipif(
+    not RAW_DATASETS_AVAILABLE,
+    reason="Requires DVC-tracked raw datasets (data/raw/train.csv and data/raw/later.csv)",
+)
+
 
 class TestRetrainingDataPreparation:
     """Verifies dataset preparation and chronological splitting."""
 
+    @SKIP_WITHOUT_RAW_DATA
     def test_exact_210_90_split_sizes(self):
         combined_train, later_check, later_train = prepare_retraining_data()
         assert len(later_train) == 210
         assert len(later_check) == 90
         assert len(combined_train) == 1210
 
+    @SKIP_WITHOUT_RAW_DATA
     def test_no_record_id_overlap(self):
         combined_train, later_check, later_train = prepare_retraining_data()
         train_ids = set(later_train["record_id"])
@@ -53,6 +65,7 @@ class TestRetrainingDataPreparation:
         assert len(train_ids.intersection(check_ids)) == 0
         assert len(combined_ids.intersection(check_ids)) == 0
 
+    @SKIP_WITHOUT_RAW_DATA
     def test_chronological_ordering_and_monotonicity(self):
         combined_train, later_check, later_train = prepare_retraining_data()
 
@@ -63,6 +76,7 @@ class TestRetrainingDataPreparation:
         # later_train dates must not exceed later_check dates
         assert later_train["date"].max() <= later_check["date"].min()
 
+    @SKIP_WITHOUT_RAW_DATA
     def test_leakage_prevention_columns(self):
         combined_train, later_check, _ = prepare_retraining_data()
         feature_cols = NUMERIC_FEATURES + CATEGORICAL_FEATURES
@@ -80,6 +94,7 @@ class TestRetrainingDataPreparation:
 class TestPreprocessorFittingIsolation:
     """Verifies that preprocessor learns parameters only from the 1,210 training rows."""
 
+    @SKIP_WITHOUT_RAW_DATA
     def test_preprocessor_fitted_only_on_training_set(self):
         combined_train, later_check, _ = prepare_retraining_data()
         feature_cols = NUMERIC_FEATURES + CATEGORICAL_FEATURES
@@ -165,6 +180,7 @@ class TestChampionAndArtifactPreservation:
         assert meta["champion_version"] == 2
         assert meta["model_name"] == "hgb_conservative_v2"
 
+    @SKIP_WITHOUT_RAW_DATA
     def test_raw_datasets_unmodified(self):
         train_h = hashlib.sha256(Path("data/raw/train.csv").read_bytes()).hexdigest()
         later_h = hashlib.sha256(Path("data/raw/later.csv").read_bytes()).hexdigest()
