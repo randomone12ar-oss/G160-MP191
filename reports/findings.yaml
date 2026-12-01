@@ -31,23 +31,23 @@ data_issues:
     true_levels: null
 tracking:
   experiment_name: mp191-tiffin-delivery
-  best_run_id: 89f7dded820240088b22162a244960bb
+  best_run_id: 4b623b1d5cc24361abfb1e5a86cf0d9e
   registered_model_name: mp191-delivery-predictor
-  champion_version: 1
+  champion_version: 2
 monitoring:
   psi:
-    distance_km: null
-    tiffins: null
-    handovers: null
-    wait_at_station_min: null
-    rider_age: null
-    temp_c: null
-  most_drifted_feature: null
+    distance_km: 0.0569
+    tiffins: 0.0275
+    handovers: 0.0023
+    wait_at_station_min: 0.0279
+    rider_age: 0.1307
+    temp_c: 3.7099
+  most_drifted_feature: temp_c
   mae_by_group:
-    Central: null
-    Suburb: null
-    Old City: null
-  worst_served_group: null
-  mae_v1_on_check: null
-  mae_v2_on_check: null
-  decision: null
+    Central: 22.9833
+    Old City: 4.1674
+    Suburb: 3.6972
+  worst_served_group: Central
+  mae_v1_on_check: 8.3251
+  mae_v2_on_check: 4.5656
+  decision: promote

@@ -1,0 +1,125 @@
+{
+  "evaluation_design": {
+    "training_records": 1210,
+    "check_records": 90,
+    "train_date_range": {
+      "start": "2026-01-01",
+      "end": "2026-08-13"
+    },
+    "check_date_range": {
+      "start": "2026-08-13",
+      "end": "2026-08-31"
+    },
+    "split_boundary": {
+      "train_later_rows": 210,
+      "check_later_rows": 90,
+      "split_ratio": 0.7
+    }
+  },
+  "v1_champion_on_check": {
+    "model_path": "models/model.joblib",
+    "metrics": {
+      "mae": 8.3251,
+      "rmse": 12.8393,
+      "r2": 0.5629
+    }
+  },
+  "challenger_candidates_evaluated": {
+    "ridge_retrained_v2": {
+      "run_id": "4de2c58589c44155a2f9c619bcf0a7f7",
+      "family": "linear",
+      "description": "Ridge Regression (alpha=1.0) retrained on augmented data (matching v1 architecture)",
+      "check_metrics": {
+        "mae": 5.6859,
+        "rmse": 8.9865,
+        "r2": 0.7859
+      },
+      "train_metrics": {
+        "mae": 3.5784,
+        "rmse": 5.2154,
+        "r2": 0.8915
+      },
+      "improvement_abs": 2.6392,
+      "improvement_pct": 31.7017,
+      "satisfies_8pct_threshold": true
+    },
+    "hgb_conservative_v2": {
+      "run_id": "4b623b1d5cc24361abfb1e5a86cf0d9e",
+      "family": "gradient_boosting",
+      "description": "HistGradientBoosting (conservative: max_depth=4, lr=0.05, 150 trees)",
+      "check_metrics": {
+        "mae": 4.5656,
+        "rmse": 6.5676,
+        "r2": 0.8856
+      },
+      "train_metrics": {
+        "mae": 2.2005,
+        "rmse": 3.0315,
+        "r2": 0.9633
+      },
+      "improvement_abs": 3.7595,
+      "improvement_pct": 45.1586,
+      "satisfies_8pct_threshold": true
+    },
+    "hgb_baseline_v2": {
+      "run_id": "898b49d265864d809168a027d50fbb55",
+      "family": "gradient_boosting",
+      "description": "HistGradientBoosting (baseline: max_depth=6, lr=0.1, 100 trees)",
+      "check_metrics": {
+        "mae": 4.7474,
+        "rmse": 6.7618,
+        "r2": 0.8788
+      },
+      "train_metrics": {
+        "mae": 1.7235,
+        "rmse": 2.3828,
+        "r2": 0.9774
+      },
+      "improvement_abs": 3.5777,
+      "improvement_pct": 42.9749,
+      "satisfies_8pct_threshold": true
+    },
+    "linear_ols_v2": {
+      "run_id": "4d2914be1bbd4d048604466c38371b96",
+      "family": "linear",
+      "description": "Ordinary Least Squares Linear Regression retrained",
+      "check_metrics": {
+        "mae": 5.6771,
+        "rmse": 8.9722,
+        "r2": 0.7865
+      },
+      "train_metrics": {
+        "mae": 3.5813,
+        "rmse": 5.2154,
+        "r2": 0.8915
+      },
+      "improvement_abs": 2.648,
+      "improvement_pct": 31.8074,
+      "satisfies_8pct_threshold": true
+    }
+  },
+  "selected_challenger": {
+    "name": "hgb_conservative_v2",
+    "run_id": "4b623b1d5cc24361abfb1e5a86cf0d9e",
+    "metrics": {
+      "mae": 4.5656,
+      "rmse": 6.5676,
+      "r2": 0.8856
+    },
+    "artifact_path": "reports\\challenger\\challenger_v2.joblib"
+  },
+  "promotion_analysis": {
+    "v1_mae": 8.3251,
+    "v2_mae": 4.5656,
+    "improvement_abs": 3.7595,
+    "improvement_pct": 45.1586,
+    "threshold_pct": 8.0,
+    "decision": "promote"
+  },
+  "safeguards": {
+    "champion_overwritten": false,
+    "registry_version_updated": false,
+    "champion_alias_updated": false,
+    "notes": "Evaluation complete; production promotion deferred for independent review."
+  }
+}
